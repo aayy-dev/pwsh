@@ -902,7 +902,14 @@ namespace Microsoft.PowerShell.Commands
 #if UNIX
                             continue;
 #else
+                        try
+                        {
                             displayRoot = GetRootPathForNetworkDriveOrDosDevice(newDrive);
+                        }
+                        catch (Exception)
+                        {
+                            displayRoot = null;
+                        }
 #endif
                         }
 
